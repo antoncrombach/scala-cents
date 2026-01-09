@@ -7,6 +7,7 @@ import cents.Voting
 import cents.SpidersMosquitoes
 import cents.Hypercycles
 
+
 @main def mytwocents(): Unit =
   // How big is the 2D grid?
   //val (x, y) = (1024, 1024)
@@ -20,5 +21,5 @@ import cents.Hypercycles
   val sim = Hypercycles(x, y)
 
   // Create centsviewer and go
-  val is = sim.moreStates(sim.initPlane()).map(p => sim.planeToBufferedImage(p))
+  val is = sim.moreStates(sim.initState()).map(p => sim.planeToBufferedImage(p))
   CentsViewer(is)

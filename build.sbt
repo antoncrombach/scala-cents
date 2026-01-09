@@ -4,13 +4,10 @@ ThisBuild / organization := "fr.inria"
 lazy val cash2InScala = project 
   .in(file("."))
   .settings(
-    name := "Cents"
+    name := "Cents",
+    version := "0.1.0",
+    javaOptions += "-Xmx1G"
   )
-
-lazy val root = (project in file(".")).settings(
-  javaOptions += "-Xmx1G",
-  name := "CentsHelloWorld",
-  version := "0.1.0")
 
 libraryDependencies ++= Seq(
   "org.scala-lang.modules" %% "scala-swing" % "3.0.0",
