@@ -43,7 +43,7 @@ class CentsViewer(var simulationImages: LazyList[BufferedImage]):
     // Create panel to draw on and give it scrollbars (if needed)
     val panel = ImagePanel(x, y)
     val scrollview = new ScrollPane(panel):
-      preferredSize = Swing.pair2Dimension(myX, myY)
+      preferredSize = Swing.pair2Dimension(math.min(myX, x), math.min(myY, y))
 
     // Control panel with two buttons and an image counter
     val start = new Button: 

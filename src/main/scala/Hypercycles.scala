@@ -1,10 +1,7 @@
 package cents
-/* Here i should write the simple voting rule cellular automaton. My trick will
- * be to write a few general functions for a CA and the rule will be specific.
+/* Hypercycles in a spatial setting.
  *
- * In the end I wonder how much I really need from Cash2.1... A few algorithms
- * (mostly Margolus/is diffusion) and a trick or two to set up boundaries and
- * neighborhoods, but that's all. The viewer is already done, a LazyList 
+ * Anton Crombach, anton.crombach@inria.fr
  */
 
 import java.awt.Color
@@ -12,12 +9,16 @@ import java.awt.image.BufferedImage
 import java.awt.image.WritableRaster
 import breeze.linalg._
 
-
+/* Hypercycles are a cycle of biomolecules, with each molecule enhancing (or 
+ * making possible) the reproduction of the next molecule in the cycle.
+ *
+ * In a spatial setting, hypercycles with more than 3 molecules make spirals.
+ */
 class Hypercycles(
     val x: Int = 512, 
     val y: Int = 512, 
     val radius: Int = 2
-  ) extends LocalComputation(x, y, radius), SyncUpdate, Imagable(x, y):
+  ) extends LocalComputation(radius), Updatable, Imagable(x, y):
 
   // Nr of biomolecules in the hypercycle
   val EMPTY: Int = 0
@@ -39,20 +40,16 @@ class Hypercycles(
     DenseMatrix.tabulate(x, y):
       case (i, j) => rng.nextInt(hyper.length + 1)
 
-  def randomNeighbour(plane: Plane, i: Int, j: Int): Int =
-    val (ii, jj) = offsets(rng.nextInt(offsets.length))
-    plane(wrap(i + ii, plane.cols), wrap(j + jj, plane.rows))
-
+  // Sync update; at each site, if empty see about reproduction, else death (with probability)
   def nextState(plane: Plane): Plane = 
-    // Go through plane, pick random 
     DenseMatrix.tabulate(x, y):
       case (i, j) => 
         val u = rng.nextDouble(1.0)
         plane(i, j) match
           case EMPTY =>  
-            val neighbor = randomNeighbour(plane, i, j)
-            val catalyst = (neighbor % hyper.length) + 1
-            if exists(plane, i, j, catalyst) || u < base_rate then neighbor else EMPTY
+            val neighbour = randomNeighbour(plane, i, j, rng)
+            val catalyst = (neighbour % hyper.length) + 1
+            if exists(plane, i, j, catalyst) || u < base_rate then neighbour else EMPTY
           case x => if u < death_rate then EMPTY else x
 
   // Output to image, screen or PNG file

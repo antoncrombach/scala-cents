@@ -1,10 +1,7 @@
 package cents
-/* Here i should write the simple voting rule cellular automaton. My trick will
- * be to write a few general functions for a CA and the rule will be specific.
+/* Voting rule cellular automaton. 
  *
- * In the end I wonder how much I really need from Cash2.1... A few algorithms
- * (mostly Margolus/is diffusion) and a trick or two to set up boundaries and
- * neighborhoods, but that's all. The viewer is already done, a LazyList 
+ * Anton Crombach, anton.crombach@inria.fr
  */
 
 import java.awt.image.BufferedImage
@@ -16,7 +13,7 @@ class Voting(
     val y: Int = 512, 
     val radius: Int = 1, 
     val threshold: Int = 4
-  ) extends LocalComputation(x, y, radius), SyncUpdate, Imagable(x, y):
+  ) extends LocalComputation(radius), Updatable, Imagable(x, y):
   
   // Default random number generator
   def rng = java.util.concurrent.ThreadLocalRandom.current()

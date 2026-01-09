@@ -1,10 +1,7 @@
 package cents
-/* Here i should write the simple voting rule cellular automaton. My trick will
- * be to write a few general functions for a CA and the rule will be specific.
+/* Spiders eat mosquitos
  *
- * In the end I wonder how much I really need from Cash2.1... A few algorithms
- * (mostly Margolus/is diffusion) and a trick or two to set up boundaries and
- * neighborhoods, but that's all. The viewer is already done, a LazyList 
+ * Anton Crombach, anton.crombach@inria.fr
  */
 
 import java.awt.Color
@@ -13,15 +10,19 @@ import java.awt.image.WritableRaster
 import breeze.linalg._
 
 
+// Simple enumeration to create three kinds of CA sites
 enum Site:
   case Empty, Mosquito, Spider
 
-
+/* Lotka-Volterra style simulation of spiders eating mosquitos.
+ *
+ * In a spatial setting, waves of mosquitos followed by spiders may occur.
+ */
 class SpidersMosquitoes(
     val x: Int = 512, 
     val y: Int = 512, 
     val radius: Int = 1
-  ) extends LocalComputation(x, y, radius), SyncUpdate, Imagable(x, y):
+  ) extends LocalComputation(radius), Updatable, Imagable(x, y):
 
   // Default random number generator
   def rng = java.util.concurrent.ThreadLocalRandom.current()
@@ -35,8 +36,8 @@ class SpidersMosquitoes(
           case x if x >= 0.05 && x < 0.1 => Site.Spider.ordinal
           case x                         => Site.Empty.ordinal
 
+  // Spiders eat mosquitos to reproduce, mosquitos generate offspring easily
   def nextState(plane: Plane): Plane = 
-    // Go through plane, how many spiders and mosquitoes, wrapped boundary conditions
     DenseMatrix.tabulate(x, y):
       case (i, j) =>
         val fracM = fraction(plane, i, j, Site.Mosquito.ordinal)

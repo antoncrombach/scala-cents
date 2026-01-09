@@ -17,8 +17,8 @@ import cents.Hypercycles
 
   // Create simulation that we want to run
   //val sim = Voting(x, y, threshold=4)
-  //val sim = SpidersMosquitoes(x, y)
-  val sim = Hypercycles(x, y)
+  val sim = SpidersMosquitoes(x, y)
+  //val sim = Hypercycles(x, y)
 
   // Create centsviewer and go
   val is = sim.moreStates(sim.initState()).map(p => sim.planeToBufferedImage(p))
