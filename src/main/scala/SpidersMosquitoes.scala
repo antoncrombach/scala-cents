@@ -1,7 +1,7 @@
 package cents
 /* Spiders eat mosquitos
  *
- * Anton Crombach, anton.crombach@inria.fr
+ * 2026 Anton Crombach, anton.crombach@inria.fr
  */
 
 import java.awt.Color

@@ -1,7 +1,7 @@
 package cents
 /* Hypercycles in a spatial setting.
  *
- * Anton Crombach, anton.crombach@inria.fr
+ * 2026 Anton Crombach, anton.crombach@inria.fr
  */
 
 import java.awt.Color
@@ -53,6 +53,7 @@ class Hypercycles(
           case x => if u < death_rate then EMPTY else x
 
   // Output to image, screen or PNG file
+  // xi and yi are defined in the Imagable trait
   def planeToBufferedImage(plane: Plane, scale: Int=2):  BufferedImage =
     val canvas = new BufferedImage(plane.cols * scale, plane.rows * scale, BufferedImage.TYPE_INT_RGB)
     val raster = canvas.getRaster

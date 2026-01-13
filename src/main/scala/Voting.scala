@@ -1,7 +1,7 @@
 package cents
 /* Voting rule cellular automaton. 
  *
- * Anton Crombach, anton.crombach@inria.fr
+ * 2026 Anton Crombach, anton.crombach@inria.fr
  */
 
 import java.awt.image.BufferedImage
@@ -22,7 +22,7 @@ class Voting(
     // TODO invest in my own (fast) two-dimensional array class
     // Initialize the plane
     DenseMatrix.tabulate(x, y):
-      case (i, j) => if rng.nextDouble(1.0) < 0.7 then 0 else 1
+      case (i, j) => if rng.nextDouble(1.0) < 0.5 then 0 else 1
 
   def nextState(plane: Plane): Plane = 
     // TODO invest in my own (fast) two-dimensional array class

@@ -9,34 +9,22 @@ import java.awt.image.BufferedImage
 /** CentsViewer, a simple GUI to look at spatially-extended simulations. 
  *
  * Code is inspired from various sources across the Internet. To get started in
- * Scala, I especially benefitted from a similar effort published at
- * github.com/darrenjw 
+ * Scala, I especially benefitted from a similar effort published by Darren 
+ * Wilkinson at https://github.com/darrenjw
  *
  * Note that Swing is an old, mature GUI framework, superseded by JavaFX in
  * many ways. Yet, for the simple things I want to do, a first prototype in
  * Swing is just fine. Also, Swing is by default included in Scala, which saves
  * me a dependency.
  *
- * @constructor create a new GUI with a list of images to show.  @param
- * simulationImages the lazy list of images
+ * @constructor create a new GUI with a list of images to show.  
+ * @param simulationImages the lazy list of images.
  */
 class CentsViewer(var simulationImages: LazyList[BufferedImage]):
   /** GUIs need a window to get started */
   def top: Frame = new MainFrame {
     
-    // Why is the project called Cents?
-    //
-    // Cash2.1 is a C library for creating spatial simulations using discrete
-    // grids, aka cellular automata. It has been in development and use for
-    // several decades and has accumulated some tech debt. Here we start with a
-    // clean slate in Scala to create a minimal library for prototyping spatial
-    // simulations. There is no need to re-invent the wheel, though, and the
-    // objective of Cents is to salvage some of the good practices of Cash.
-    //
-    // Code to save image as PNG
-    // javax.imageio.ImageIO.write(panel.bi, "png", new java.io.File(f"image_$frameCounter%06d.png"))
     title = "Cents"
-
     // Window dimensions
     val (myX, myY) = (512, 512)
     // Resizing forbidden
