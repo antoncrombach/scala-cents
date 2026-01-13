@@ -20,11 +20,11 @@ import java.awt.image.BufferedImage
  * @constructor create a new GUI with a list of images to show.  
  * @param simulationImages the lazy list of images.
  */
-class CentsViewer(var simulationImages: LazyList[BufferedImage]):
+class CentsViewer(val simTitle: String, var simulationImages: LazyList[BufferedImage]):
   /** GUIs need a window to get started */
   def top: Frame = new MainFrame {
     
-    title = "Cents"
+    title = "Cents: " + simTitle
     // Window dimensions
     val (myX, myY) = (512, 512)
     // Resizing forbidden
@@ -123,8 +123,8 @@ object CentsViewer:
    *
    * @param simulationImages lazy list of images
    */
-  def apply(simulationImages: LazyList[BufferedImage]): CentsViewer =
-    val cv = new CentsViewer(simulationImages)
+  def apply(simTitle: String, simulationImages: LazyList[BufferedImage]): CentsViewer =
+    val cv = new CentsViewer(simTitle, simulationImages)
     // After creating the GUI in the constructor, make it visible on screen
     cv.top.visible = true
     cv

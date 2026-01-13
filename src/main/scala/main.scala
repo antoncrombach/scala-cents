@@ -20,15 +20,23 @@ import cents.Hypercycles
 def mytwocents(): Unit =
   // How big is the 2D grid?
   //val (x, y) = (1024, 1024)
-  //val (x, y) = (512, 512)
-  val (x, y) = (256, 256)
+  val (x, y) = (512, 512)
+  //val (x, y) = (256, 256)
   //val (x, y) = (128, 128)
 
   // Create simulation that we want to run
-  val sim = Voting(x, y)
-  //val sim = SpidersMosquitoes(x, y)
-  //val sim = Hypercycles(x, y)
+  // Option 1
+  /*val sim = Voting(x, y)
+  val simTitle = "Majority voting"*/
+
+  // Option 2
+  /*val sim = SpidersMosquitoes(x, y)
+  val simTitle = "Spiders and mosquitoes"*/
+  
+  // Option 3
+  val sim = Hypercycles(x, y)
+  val simTitle = "Hypercycle"
 
   // Create centsviewer and go
   val is = sim.moreStates(sim.initState()).map(p => sim.planeToBufferedImage(p))
-  CentsViewer(is)
+  CentsViewer(simTitle, is)
